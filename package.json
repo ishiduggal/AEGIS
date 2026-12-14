@@ -1,0 +1,28 @@
+{
+  "name": "aegis",
+  "version": "2.0.0",
+  "description": "AEGIS 2.0 — AI Reliability Engineering Platform",
+  "scripts": {
+    "test": "npm run showcase && node --test tests/metrics.test.mjs && playwright test",
+    "build": "tsc --noEmit && vite build",
+    "showcase": "tsc --noEmit && vite build --mode showcase --base ./ --outDir showcase && python -m release.showcase"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

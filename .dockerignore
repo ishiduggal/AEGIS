@@ -1,0 +1,8 @@
+*
+!package*.json
+!index.html
+!tsconfig.json
+!requirements.txt
+!lab/
+!src/
+**/__pycache__

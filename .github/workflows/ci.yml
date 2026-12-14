@@ -1,0 +1,23 @@
+name: verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: pip install -r requirements.txt
+      - run: ruff check lab tests research release && python -m pytest -q
+      - run: npm ci && npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - run: python research/v2/audit.py
+      - run: python research/v2/analyze.py > /tmp/results.md && diff -u research/v2/RESULTS.md /tmp/results.md
+      - run: python research/v2/outcomes.py > /tmp/outcomes.md && diff -u research/v2/OUTCOMES.md /tmp/outcomes.md

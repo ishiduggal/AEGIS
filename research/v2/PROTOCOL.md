@@ -1,0 +1,4 @@
+# Frozen design before inference
+Use only local models. Pilot on the first nine original non-timeout categories. Run the 112 old cases as development/regression, then evaluate 24 new synthetic questions in six topic blocks once. No prompt tuning on held-out results. Rotate A/B/C/D starting position per case with the same order for each model. Same temperature 0, 96 output tokens per request, 2048 context, one repair maximum, 30 seconds per call. No transport retries. Each model runs separately.
+
+Primary contrast D minus C in full pass rate. Secondary D minus B, accuracy, coverage, abstention, citations, time and output tokens. Descriptive paired topic bootstrap, seed 42, 10000 draws. Practical exploratory gate for D versus C is a positive pass gain with no more than 50% increase in mean latency and output tokens per trial. Report coverage loss even if this gate passes. No population or causal claims outside this synthetic setting.

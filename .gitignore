@@ -1,0 +1,15 @@
+data/
+.env
+.venv/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+*.db*
+.pytest_cache/
+.ruff_cache/
+.testdata/
+test-results/
+playwright-report/
+.DS_Store
+showcase/
